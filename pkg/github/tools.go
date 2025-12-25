@@ -151,139 +151,139 @@ var (
 // Tool functions return ServerTool directly with toolset info.
 func AllTools(t translations.TranslationHelperFunc) []inventory.ServerTool {
 	return []inventory.ServerTool{
-		// Context tools
+		// Context tools (minimal - only GetMe for user context)
 		GetMe(t),
-		GetTeams(t),
-		GetTeamMembers(t),
+		// GetTeams(t), // Disabled: Not needed for PR reading
+		// GetTeamMembers(t), // Disabled: Not needed for PR reading
 
-		// Repository tools
+		// Repository tools (minimal - only search for repos)
 		SearchRepositories(t),
-		GetFileContents(t),
-		ListCommits(t),
-		SearchCode(t),
-		GetCommit(t),
-		ListBranches(t),
-		ListTags(t),
-		GetTag(t),
-		ListReleases(t),
-		GetLatestRelease(t),
-		GetReleaseByTag(t),
-		CreateOrUpdateFile(t),
-		CreateRepository(t),
-		ForkRepository(t),
-		CreateBranch(t),
-		PushFiles(t),
-		DeleteFile(t),
-		ListStarredRepositories(t),
-		StarRepository(t),
-		UnstarRepository(t),
+		// GetFileContents(t), // Disabled: Use filesystem MCP read_text_file instead
+		// ListCommits(t), // Disabled: Not needed for PR reading
+		// SearchCode(t), // Disabled: Use filesystem MCP grep_content instead
+		// GetCommit(t), // Disabled: PR info already includes commit details
+		// ListBranches(t), // Disabled: PR info already includes branch details
+		// ListTags(t), // Disabled: Not needed for PR reading
+		// GetTag(t), // Disabled: Not needed for PR reading
+		// ListReleases(t), // Disabled: Not needed for PR reading
+		// GetLatestRelease(t), // Disabled: Not needed for PR reading
+		// GetReleaseByTag(t), // Disabled: Not needed for PR reading
+		// CreateOrUpdateFile(t), // Disabled: Read-only mode
+		// CreateRepository(t), // Disabled: Read-only mode
+		// ForkRepository(t), // Disabled: Read-only mode
+		// CreateBranch(t), // Disabled: Read-only mode
+		// PushFiles(t), // Disabled: Read-only mode
+		// DeleteFile(t), // Disabled: Read-only mode
+		// ListStarredRepositories(t), // Disabled: Not needed for PR reading
+		// StarRepository(t), // Disabled: Read-only mode
+		// UnstarRepository(t), // Disabled: Read-only mode
 
 		// Git tools
-		GetRepositoryTree(t),
+		// GetRepositoryTree(t), // Disabled: Use filesystem MCP list_directory instead
 
 		// Issue tools
-		IssueRead(t),
-		SearchIssues(t),
-		ListIssues(t),
-		ListIssueTypes(t),
-		IssueWrite(t),
-		AddIssueComment(t),
-		AssignCopilotToIssue(t),
-		SubIssueWrite(t),
+		// IssueRead(t), // Disabled: Focus on PRs only
+		// SearchIssues(t), // Disabled: Focus on PRs only
+		// ListIssues(t), // Disabled: Focus on PRs only
+		// ListIssueTypes(t), // Disabled: Focus on PRs only
+		// IssueWrite(t), // Disabled: Read-only mode
+		// AddIssueComment(t), // Disabled: Read-only mode
+		// AssignCopilotToIssue(t), // Disabled: Read-only mode
+		// SubIssueWrite(t), // Disabled: Read-only mode
 
 		// User tools
-		SearchUsers(t),
+		// SearchUsers(t), // Disabled: Not needed for PR reading
 
 		// Organization tools
-		SearchOrgs(t),
+		// SearchOrgs(t), // Disabled: Not needed for PR reading
 
-		// Pull request tools
-		PullRequestRead(t),
-		ListPullRequests(t),
-		SearchPullRequests(t),
-		MergePullRequest(t),
-		UpdatePullRequestBranch(t),
-		CreatePullRequest(t),
-		UpdatePullRequest(t),
-		RequestCopilotReview(t),
-		PullRequestReviewWrite(t),
-		AddCommentToPendingReview(t),
+		// Pull request tools - READ-ONLY ONLY
+		PullRequestRead(t),    // Read PR details
+		ListPullRequests(t),   // List PRs
+		SearchPullRequests(t), // Search PRs
+		// MergePullRequest(t), // Disabled: Read-only mode
+		// UpdatePullRequestBranch(t), // Disabled: Read-only mode
+		// CreatePullRequest(t), // Disabled: Read-only mode
+		// UpdatePullRequest(t), // Disabled: Read-only mode
+		// RequestCopilotReview(t), // Disabled: Read-only mode
+		// PullRequestReviewWrite(t), // Disabled: Read-only mode
+		// AddCommentToPendingReview(t), // Disabled: Read-only mode
 
 		// Code security tools
-		GetCodeScanningAlert(t),
-		ListCodeScanningAlerts(t),
+		// GetCodeScanningAlert(t), // Disabled: Not needed for PR reading
+		// ListCodeScanningAlerts(t), // Disabled: Not needed for PR reading
 
 		// Secret protection tools
-		GetSecretScanningAlert(t),
-		ListSecretScanningAlerts(t),
+		// GetSecretScanningAlert(t), // Disabled: Not needed for PR reading
+		// ListSecretScanningAlerts(t), // Disabled: Not needed for PR reading
 
 		// Dependabot tools
-		GetDependabotAlert(t),
-		ListDependabotAlerts(t),
+		// GetDependabotAlert(t), // Disabled: Not needed for PR reading
+		// ListDependabotAlerts(t), // Disabled: Not needed for PR reading
 
 		// Notification tools
-		ListNotifications(t),
-		GetNotificationDetails(t),
-		DismissNotification(t),
-		MarkAllNotificationsRead(t),
-		ManageNotificationSubscription(t),
-		ManageRepositoryNotificationSubscription(t),
+		// ListNotifications(t), // Disabled: Not needed for PR reading
+		// GetNotificationDetails(t), // Disabled: Not needed for PR reading
+		// DismissNotification(t), // Disabled: Read-only mode
+		// MarkAllNotificationsRead(t), // Disabled: Read-only mode
+		// ManageNotificationSubscription(t), // Disabled: Read-only mode
+		// ManageRepositoryNotificationSubscription(t), // Disabled: Read-only mode
 
 		// Discussion tools
-		ListDiscussions(t),
-		GetDiscussion(t),
-		GetDiscussionComments(t),
-		ListDiscussionCategories(t),
+		// ListDiscussions(t), // Disabled: Not needed for PR reading
+		// GetDiscussion(t), // Disabled: Not needed for PR reading
+		// GetDiscussionComments(t), // Disabled: Not needed for PR reading
+		// ListDiscussionCategories(t), // Disabled: Not needed for PR reading
 
 		// Actions tools
-		ListWorkflows(t),
-		ListWorkflowRuns(t),
-		GetWorkflowRun(t),
-		GetWorkflowRunLogs(t),
-		ListWorkflowJobs(t),
-		GetJobLogs(t),
-		ListWorkflowRunArtifacts(t),
-		DownloadWorkflowRunArtifact(t),
-		GetWorkflowRunUsage(t),
-		RunWorkflow(t),
-		RerunWorkflowRun(t),
-		RerunFailedJobs(t),
-		CancelWorkflowRun(t),
-		DeleteWorkflowRunLogs(t),
+		// ListWorkflows(t), // Disabled: Not needed for PR reading
+		// ListWorkflowRuns(t), // Disabled: Not needed for PR reading
+		// GetWorkflowRun(t), // Disabled: Not needed for PR reading
+		// GetWorkflowRunLogs(t), // Disabled: Not needed for PR reading
+		// ListWorkflowJobs(t), // Disabled: Not needed for PR reading
+		// GetJobLogs(t), // Disabled: Not needed for PR reading
+		// ListWorkflowRunArtifacts(t), // Disabled: Not needed for PR reading
+		// DownloadWorkflowRunArtifact(t), // Disabled: Not needed for PR reading
+		// GetWorkflowRunUsage(t), // Disabled: Not needed for PR reading
+		// RunWorkflow(t), // Disabled: Read-only mode
+		// RerunWorkflowRun(t), // Disabled: Read-only mode
+		// RerunFailedJobs(t), // Disabled: Read-only mode
+		// CancelWorkflowRun(t), // Disabled: Read-only mode
+		// DeleteWorkflowRunLogs(t), // Disabled: Read-only mode
 		// Consolidated Actions tools (enabled via feature flag)
-		ActionsList(t),
-		ActionsGet(t),
-		ActionsRunTrigger(t),
-		ActionsGetJobLogs(t),
+		// ActionsList(t), // Disabled: Not needed for PR reading
+		// ActionsGet(t), // Disabled: Not needed for PR reading
+		// ActionsRunTrigger(t), // Disabled: Read-only mode
+		// ActionsGetJobLogs(t), // Disabled: Not needed for PR reading
 
 		// Security advisories tools
-		ListGlobalSecurityAdvisories(t),
-		GetGlobalSecurityAdvisory(t),
-		ListRepositorySecurityAdvisories(t),
-		ListOrgRepositorySecurityAdvisories(t),
+		// ListGlobalSecurityAdvisories(t), // Disabled: Not needed for PR reading
+		// GetGlobalSecurityAdvisory(t), // Disabled: Not needed for PR reading
+		// ListRepositorySecurityAdvisories(t), // Disabled: Not needed for PR reading
+		// ListOrgRepositorySecurityAdvisories(t), // Disabled: Not needed for PR reading
 
 		// Gist tools
-		ListGists(t),
-		GetGist(t),
-		CreateGist(t),
-		UpdateGist(t),
+		// ListGists(t), // Disabled: Not needed for PR reading
+		// GetGist(t), // Disabled: Not needed for PR reading
+		// CreateGist(t), // Disabled: Read-only mode
+		// UpdateGist(t), // Disabled: Read-only mode
 
 		// Project tools
-		ListProjects(t),
-		GetProject(t),
-		ListProjectFields(t),
-		GetProjectField(t),
-		ListProjectItems(t),
-		GetProjectItem(t),
-		AddProjectItem(t),
-		DeleteProjectItem(t),
-		UpdateProjectItem(t),
+		// ListProjects(t), // Disabled: Not needed for PR reading
+		// GetProject(t), // Disabled: Not needed for PR reading
+		// ListProjectFields(t), // Disabled: Not needed for PR reading
+		// GetProjectField(t), // Disabled: Not needed for PR reading
+		// ListProjectItems(t), // Disabled: Not needed for PR reading
+		// GetProjectItem(t), // Disabled: Not needed for PR reading
+		// AddProjectItem(t), // Disabled: Read-only mode
+		// DeleteProjectItem(t), // Disabled: Read-only mode
+		// UpdateProjectItem(t), // Disabled: Read-only mode
 
 		// Label tools
-		GetLabel(t),
-		GetLabelForLabelsToolset(t),
-		ListLabels(t),
-		LabelWrite(t),
+		// GetLabel(t), // Disabled: Not needed for PR reading
+		// GetLabelForLabelsToolset(t), // Disabled: Not needed for PR reading
+		// ListLabels(t), // Disabled: Not needed for PR reading
+		// LabelWrite(t), // Disabled: Read-only mode
 	}
 }
 
